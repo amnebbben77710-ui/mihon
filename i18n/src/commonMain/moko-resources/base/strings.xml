@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name" translatable="false">أورا مانهوا</string>
 
+    
     <!-- Generic strings -->
     <string name="on">On</string>
     <string name="off">Off</string>
