@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,8 +22,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Build APK
         run: ./gradlew assembleDebug -Pabi=arm64-v8a -x spotlessCheck -x lint
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: Aura-Manhwa-APK
-          path: app/build/outputs/apk/debug/*.apk
+          tag_name: v1.0
+          name: Aura Manhwa v1.0
+          files: app/build/outputs/apk/debug/*.apk
