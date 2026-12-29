@@ -1,4 +1,4 @@
-name: Build Aura Manhwa APK
+name: Build Manhwatak APK
 
 on:
   push:
@@ -21,10 +21,10 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Build APK
-        run: ./gradlew assembleDebug -Pabi=arm64-v8a -x spotlessCheck -x lint
+        run: ./gradlew assembleRelease -x spotlessCheck -x lint
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0
-          name: Aura Manhwa v1.0
-          files: app/build/outputs/apk/debug/*.apk
+          tag_name: v1.1
+          name: مانهوتك علينا v1.1
+          files: app/build/outputs/apk/release/*.apk
