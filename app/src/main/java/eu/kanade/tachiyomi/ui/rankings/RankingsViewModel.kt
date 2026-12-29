@@ -133,7 +133,6 @@ class RankingsViewModel(
             .url("$baseUrl/rest/v1/rpc/get_global_manga_rankings")
             .post(payload)
             .header("apikey", anonKey)
-            .header("Authorization", "Bearer $anonKey")
             .header("Accept", "application/json")
             .build()
 
