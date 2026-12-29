@@ -30,6 +30,11 @@ if (Config.includeTelemetry) {
 }
 
 val keystorePropertiesFile = layout.settingsDirectory.file("keystore.properties").asFile
+val localProperties = Properties().apply {
+    layout.settingsDirectory.file("local.properties").asFile.takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+val supabaseUrl = localProperties.getProperty("SUPABASE_URL", providers.gradleProperty("SUPABASE_URL").orNull.orEmpty())
+val supabaseAnonKey = localProperties.getProperty("SUPABASE_ANON_KEY", providers.gradleProperty("SUPABASE_ANON_KEY").orNull.orEmpty())
 
 android {
     namespace = "eu.kanade.tachiyomi"
@@ -42,6 +47,8 @@ android {
 
         buildConfigField("boolean", "TELEMETRY_INCLUDED", "${Config.includeTelemetry}")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
+        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnonKey\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
